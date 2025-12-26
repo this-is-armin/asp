@@ -1,0 +1,28 @@
+@model IEnumerable<Store.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+@foreach (var p in Model)
+{
+    <div class="border p-3 mb-3">
+        <h4>@p.Name</h4>
+        <p>Size: @p.Size</p>
+        <p>Price: $@p.Price</p>
+
+        @if (!string.IsNullOrEmpty(p.ImagePath))
+        {
+            <img src="@p.ImagePath" alt="@p.Name" style="max-width:150px;" />
+        }
+
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form method="post" action="/cart/add/@p.Id">
+                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+            </form>
+        }
+    </div>
+}

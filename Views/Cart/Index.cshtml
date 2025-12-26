@@ -1,0 +1,43 @@
+@model IEnumerable<Store.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<h2>Your Cart</h2>
+
+@if (!Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Product!.Name</td>
+                <td>@item.Quantity</td>
+                <td>$@item.Product.Price</td>
+                <td>$@(item.Product.Price * item.Quantity)</td>
+            </tr>
+            <td>
+                <form method="post" action="/cart/delete/@item.Id">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        }
+        </tbody>
+    </table>
+
+    <p><strong>Total:</strong> $@ViewBag.Total</p>
+}

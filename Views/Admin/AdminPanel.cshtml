@@ -1,0 +1,31 @@
+@model Store.Models.Product
+
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<h2>Add New Product</h2>
+
+<form method="post" enctype="multipart/form-data" class="mt-3">
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Size</label>
+        <input asp-for="Size" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" type="number" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Image</label>
+        <input type="file" name="imageFile" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Add Product</button>
+</form>

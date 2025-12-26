@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Store</title>
+    <link rel="stylesheet" href="~/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="navbar navbar-dark bg-dark p-3">
+        <a class="navbar-brand" href="/">Store</a>
+
+        <div>
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <a class="text-white me-3" href="/">Home</a>
+                <a class="text-white me-3" href="/products">Products</a>
+                <a class="text-white me-3" href="/admin-panel">Admin Panel</a>
+                <a class="text-white me-3" href="/profile">Profile</a>
+                <a class="text-white me-3" href="/cart">Cart</a>
+
+                <form method="post" action="/logout" class="d-inline">
+                    <button class="btn btn-sm btn-outline-light">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a class="text-white me-3" href="/">Home</a>
+                <a class="text-white me-3" href="/products">Products</a>
+                <a class="text-white me-3" href="/admin-panel">Admin Panel</a>
+                <a class="text-white me-3" href="/register">Register</a>
+                <a class="text-white me-3" href="/login">Login</a>
+            }
+        </div>
+    </header>
+
+    <div class="container mt-4">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        @RenderBody()
+    </div>
+
+</body>
+</html>

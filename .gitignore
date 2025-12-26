@@ -1,0 +1,15 @@
+# Build folders
+bin/
+obj/
+
+# Local database files
+*.db
+*.sqlite
+
+# User uploaded images
+wwwroot/images/
+
+# IDE settings
+.vs/
+.vscode/
+.idea/
